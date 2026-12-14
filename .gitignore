@@ -1,4 +1,5 @@
 # Python
+.venv/
 *.egg-info/
 __pycache__/
 *.pyc
@@ -6,8 +7,6 @@ __pycache__/
 *.pyd
 .Python
 env/
-.venv/
-.uv-cache/
 pip-log.txt
 pip-delete-this-directory.txt
 .tox/
@@ -41,6 +40,8 @@ Thumbs.db
 
 # Data directories
 data/
+# Committed test fixtures are an exception (see tests/).
+!tests/data/
 data_record/
 Download/
 assets/body_models/
