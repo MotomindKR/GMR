@@ -116,6 +116,9 @@ robot.meshdir = str(here / "meshes")
 robot.default.name = "bello_mini"
 for name, rgba in colors.items():
     robot.geom(name).rgba = rgba
+for geom in robot.geoms:
+    if geom.contype or geom.conaffinity:
+        geom.group = 3
 
 spec = mujoco.MjSpec()
 spec.modelname = "bello_mini"
