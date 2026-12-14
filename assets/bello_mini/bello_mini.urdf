@@ -1,0 +1,1088 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="bello_mini" xmlns:bello="https://motomind.kr/bello/urdf">
+  <mujoco>
+    <compiler fusestatic="false" inertiafromgeom="false" discardvisual="false" strippath="false" />
+  </mujoco>
+  <material name="center_links">
+    <color rgba="0.32 0.36 0.42 1" />
+  </material>
+  <material name="left_links">
+    <color rgba="0.17 0.46 0.73 1" />
+  </material>
+  <material name="right_links">
+    <color rgba="0.91 0.36 0.18 1" />
+  </material>
+  <material name="anonymous_end_effector">
+    <color rgba="0.85 0.85 0.88 1" />
+  </material>
+  <link name="left_ankle_pitch_link">
+    <inertial>
+      <origin xyz="0.016178384124912969 -1.1604606164862374e-13 -0.028521916310517481" rpy="0 0 0" />
+      <mass value="9.9999999999999995e-07" />
+      <inertia ixx="9.7785737173835236e-10" ixy="0" ixz="4.5350612670580372e-10" iyy="3.9919545498301292e-09" iyz="0" izz="4.3960609381323873e-09" />
+    </inertial>
+  </link>
+  <link name="left_ankle_roll_link">
+    <inertial>
+      <origin xyz="0.016178384124912969 -1.160460616491061e-13 -0.028521916310517481" rpy="0 0 0" />
+      <mass value="1.0263004623868446" />
+      <inertia ixx="0.0010035754727634558" ixy="3.4967373340747111e-16" ixz="0.00046543354753343327" iyy="0.004096944800317929" iyz="-2.5479403853362789e-16" izz="0.0045116793734860158" />
+    </inertial>
+    <visual name="left_ankle_roll_link_visual">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/left_ankle_roll_link.glb" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision name="left_ankle_roll_link_sole_heel_center">
+      <origin xyz="-0.060000000000000005 0 -0.040000000000000001" rpy="0 0 0" />
+      <geometry>
+        <box size="0.020000000000000004 0.050000000000000003 0.011999999999999997" />
+      </geometry>
+    </collision>
+    <collision name="left_ankle_roll_link_sole_main">
+      <origin xyz="0.032000000000000001 0 -0.040000000000000001" rpy="0 0 0" />
+      <geometry>
+        <box size="0.16400000000000001 0.089999999999999997 0.011999999999999997" />
+      </geometry>
+    </collision>
+    <collision name="left_ankle_roll_link_sole_heel_negative_y">
+      <origin xyz="-0.050000000000000003 -0.025000000000000001 -0.040000000000000001" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.02" length="0.011999999999999997" />
+      </geometry>
+    </collision>
+    <collision name="left_ankle_roll_link_sole_heel_positive_y">
+      <origin xyz="-0.050000000000000003 0.025000000000000001 -0.040000000000000001" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.02" length="0.011999999999999997" />
+      </geometry>
+    </collision>
+    <collision name="left_ankle_roll_link_sole_toe">
+      <origin xyz="0.105 0 -0.040000000000000001" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.044999999999999998" length="0.011999999999999997" />
+      </geometry>
+    </collision>
+    <collision name="left_ankle_roll_link_ankle_housing">
+      <origin xyz="0 0 0" rpy="0 1.5707963267948966 0" />
+      <geometry>
+        <cylinder radius="0.035000000000000003" length="0.080000000000000002" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_elbow_link">
+    <inertial>
+      <origin xyz="-0.0072175401293037523 -4.7001713014736826e-07 -0.063373863693477903" rpy="0 0 0" />
+      <mass value="0.58084975001435646" />
+      <inertia ixx="0.001212432770522474" ixy="2.7281051516877219e-09" ixz="-6.8159398179940635e-05" iyy="0.0010434459881715186" iyz="9.8862147452877322e-09" izz="0.00049070222617907447" />
+    </inertial>
+    <visual name="left_elbow_link_visual">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/left_elbow_link.glb" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision name="left_elbow_link_segment">
+      <origin xyz="-0.0045000003069986076 0 -0.044894063045046152" rpy="3.1415926535897909 0.099902288420159704 0" />
+      <geometry>
+        <cylinder radius="0.044999999999999998" length="0.090238060694045649" />
+      </geometry>
+    </collision>
+    <collision name="left_elbow_link_joint_envelope">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.044999999999999998" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_hip_pitch_link">
+    <inertial>
+      <origin xyz="-0.0067286119823335147 0.083925530416494878 -0.020812801562652292" rpy="0 0 0" />
+      <mass value="1.9355686501496634" />
+      <inertia ixx="0.0043958020532581859" ixy="0.00014855069962753451" ixz="-0.00010892161920968543" iyy="0.0043131918150204774" iyz="0.00060821188262203513" izz="0.0044792002434400086" />
+    </inertial>
+    <visual name="left_hip_pitch_link_visual">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/left_hip_pitch_link.glb" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision name="left_hip_pitch_link_segment">
+      <origin xyz="-0.0098809136671480537 0.047951559614460251 -0.014999999468265145" rpy="-1.8686045877433044 0.057641974712355451 0.18553515820390812" />
+      <geometry>
+        <cylinder radius="0.059999999999999998" length="0.10241063437758255" />
+      </geometry>
+    </collision>
+    <collision name="left_hip_pitch_link_joint_envelope">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.059999999999999998" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_hip_roll_link">
+    <inertial>
+      <origin xyz="0.034452326720705362 1.7351947718497246e-15 -0.039699242348865585" rpy="0 0 0" />
+      <mass value="0.51163626538579599" />
+      <inertia ixx="0.00062688029826628755" ixy="-2.556331292773295e-17" ixz="-0.00011288908682735333" iyy="0.0006191428943478803" iyz="-3.5413981334736471e-17" izz="0.00028731801939373917" />
+    </inertial>
+    <visual name="left_hip_roll_link_visual">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/left_hip_roll_link.glb" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision name="left_hip_roll_link_segment">
+      <origin xyz="0.0098809137053124732 3.2514435588382188e-14 -0.053880913627301609" rpy="-3.1415926535891798 -0.18136908465312129 -1.1066325076860732e-13" />
+      <geometry>
+        <cylinder radius="0.059999999999999998" length="0.10955884827734487" />
+      </geometry>
+    </collision>
+    <collision name="left_hip_roll_link_joint_envelope">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.059999999999999998" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_hip_yaw_link">
+    <inertial>
+      <origin xyz="0.012157701189270087 1.799515225675681e-13 -0.058837247418005452" rpy="0 0 0" />
+      <mass value="3.1927950844645405" />
+      <inertia ixx="0.022917950509916171" ixy="6.0450297831521256e-18" ixz="0.0040743533870012776" iyy="0.023873938415404687" iyz="-7.0117387373710982e-18" izz="0.0058741220181522443" />
+    </inertial>
+    <visual name="left_hip_yaw_link_visual">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/left_hip_yaw_link.glb" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision name="left_hip_yaw_link_segment">
+      <origin xyz="0.015000327924088308 9.0196294877387124e-14 -0.10868024526827504" rpy="-3.1415926535889556 -0.1371560102759205 -1.1454819004776664e-13" />
+      <geometry>
+        <cylinder radius="0.065000000000000002" length="0.21942110700115067" />
+      </geometry>
+    </collision>
+    <collision name="left_hip_yaw_link_joint_envelope">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.065000000000000002" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_knee_link">
+    <inertial>
+      <origin xyz="0.013044056789823849 -9.7144702129636023e-15 -0.080083144309806287" rpy="0 0 0" />
+      <mass value="3.5336985376131556" />
+      <inertia ixx="0.034714305606852798" ixy="4.7415421282639204e-16" ixz="0.0034759063243895295" iyy="0.037035951857665644" iyz="-5.0477863879083043e-15" izz="0.0047302999394834844" />
+    </inertial>
+    <visual name="left_knee_link_visual">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/left_knee_link.glb" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision name="left_knee_link_segment">
+      <origin xyz="0.012499673263406908 -6.1376681514957453e-14 -0.14600046795709476" rpy="3.1415926535893712 -0.085405665098071362 3.5990971429442127e-14" />
+      <geometry>
+        <cylinder radius="0.059999999999999998" length="0.29306912819594344" />
+      </geometry>
+    </collision>
+    <collision name="left_knee_link_joint_envelope">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.059999999999999998" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_lower_arm_link">
+    <inertial>
+      <origin xyz="-1.8497248774765397e-09 0.00236211464758283 -0.064656028696145992" rpy="0 0 0" />
+      <mass value="0.19059262416017736" />
+      <inertia ixx="0.0003111879848699943" ixy="-1.5843396605343738e-11" ixz="-2.5285483371565677e-11" iyy="0.00017688640496303461" iyz="1.3585523346649508e-05" izz="0.00021045066543157022" />
+    </inertial>
+    <visual name="left_lower_arm_link_visual">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/left_lower_arm_link.glb" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision name="left_lower_arm_link_segment">
+      <origin xyz="-1.1874945471390675e-14 -0.0027639596331926128 -0.046556053245424514" rpy="3.082293829968934 2.5417184440633598e-13 -1.5089782506472866e-14" />
+      <geometry>
+        <cylinder radius="0.040000000000000001" length="0.093276054089883542" />
+      </geometry>
+    </collision>
+    <collision name="left_lower_arm_link_joint_envelope">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.040000000000000001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_shoulder_pitch_link">
+    <inertial>
+      <origin xyz="-0.00046029292577580113 0.076454135684222116 -0.01489690385212368" rpy="0 0 0" />
+      <mass value="0.4489566190312233" />
+      <inertia ixx="0.001067297154875383" ixy="-1.7489171559806354e-05" ixz="5.3797057086800822e-06" iyy="0.00089213635514743715" iyz="0.00016505581645646881" izz="0.0012491201518785074" />
+    </inertial>
+    <visual name="left_shoulder_pitch_link_visual">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/left_shoulder_pitch_link.glb" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision name="left_shoulder_pitch_link_segment">
+      <origin xyz="-9.3654521915453874e-10 0.053630913667238066 -0.012499999944061998" rpy="-1.7997828046294242 3.8604184880461008e-09 1.6563021726264999e-08" />
+      <geometry>
+        <cylinder radius="0.055" length="0.11013673137304" />
+      </geometry>
+    </collision>
+    <collision name="left_shoulder_pitch_link_joint_envelope">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.055" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_shoulder_roll_link">
+    <inertial>
+      <origin xyz="7.2784240520435105e-06 0.0058231173856334922 -0.035755268578724887" rpy="0 0 0" />
+      <mass value="2.1214233236918343" />
+      <inertia ixx="0.0066043561612653175" ixy="6.7873748688211267e-08" ixz="-5.7230032303659258e-07" iyy="0.0062111958548811581" iyz="0.00062018449012630659" izz="0.0024975447593751643" />
+    </inertial>
+    <visual name="left_shoulder_roll_link_visual">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/left_shoulder_roll_link.glb" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision name="left_shoulder_roll_link_segment">
+      <origin xyz="9.3654272603771462e-10 0.0069999999999897965 -0.046386540710133518" rpy="-2.9918169145239415 -1.9740426684084862e-08 -2.9789457172909085e-09" />
+      <geometry>
+        <cylinder radius="0.055" length="0.093823475933323477" />
+      </geometry>
+    </collision>
+    <collision name="left_shoulder_roll_link_joint_envelope">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.055" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_upper_arm_link">
+    <inertial>
+      <origin xyz="0.0041696244760407262 0.0006026728796300466 -0.094539844840652296" rpy="0 0 0" />
+      <mass value="1.0369576670857419" />
+      <inertia ixx="0.0013644555603561927" ixy="2.1389683718432051e-06" ixz="4.7601402390878424e-05" iyy="0.001431265468198849" iyz="-3.0734188482373366e-05" izz="0.00082460426930548952" />
+    </inertial>
+    <visual name="left_upper_arm_link_visual">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/left_upper_arm_link.glb" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision name="left_upper_arm_link_segment">
+      <origin xyz="0.0024999999999999775 1.3500311979441904e-15 -0.052363459619556657" rpy="-3.1415926535897674 -0.047706990705139375 -1.2309124055060636e-15" />
+      <geometry>
+        <cylinder radius="0.050000000000000003" length="0.10484620934166271" />
+      </geometry>
+    </collision>
+    <collision name="left_upper_arm_link_joint_envelope">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.050000000000000003" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_wrist_link">
+    <inertial>
+      <origin xyz="3.6713968273785311e-06 0.0036479398885982612 -0.03181142059956172" rpy="0 0 0" />
+      <mass value="0.80958882100622653" />
+      <inertia ixx="0.0012081087222606927" ixy="-5.6761051789648544e-09" ixz="9.1166511598760614e-08" iyy="0.001194471747630596" iyz="4.5144692829430206e-05" izz="0.00043960666276356163" />
+    </inertial>
+    <visual name="left_wrist_link_visual">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/left_wrist_link.glb" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision name="left_wrist_link_segment">
+      <origin xyz="-1.6253435984658893e-08 0.0027639111626542247 -0.032499999999995352" rpy="-3.0567533702971956 4.9651473768231937e-07 4.2225311566240181e-08" />
+      <geometry>
+        <cylinder radius="0.040000000000000001" length="0.065234628991510529" />
+      </geometry>
+    </collision>
+    <collision name="left_wrist_link_joint_envelope">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.040000000000000001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_wrist_roll_link">
+    <inertial>
+      <origin xyz="0.00060217488584886076 -0.0012794646761914543 -0.013113225242450392" rpy="0 0 0" />
+      <mass value="0.14163119501044008" />
+      <inertia ixx="9.2530620364362701e-05" ixy="-1.0917664806609436e-07" ixz="-1.1187861724664335e-06" iyy="0.00022761697315831059" iyz="-5.4498237328441395e-06" izz="0.00018492814858636576" />
+    </inertial>
+    <visual name="left_wrist_roll_link_visual">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/left_wrist_roll_link.glb" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision name="left_wrist_roll_link_sphere">
+      <origin xyz="3.2506870559808991e-08 0.00019095295923638388 -0.0070280240007716509" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.044999999999999998" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="pelvis_link">
+    <inertial>
+      <origin xyz="-0.009233769614573617 0 -0.15176145727356888" rpy="0 0 0" />
+      <mass value="4.396505078066963" />
+      <inertia ixx="0.017878298864020866" ixy="0" ixz="8.8747753963781351e-05" iyy="0.016838841717648798" iyz="0" izz="0.010732361203565306" />
+    </inertial>
+    <visual name="pelvis_link_visual">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/pelvis_link.glb" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision name="pelvis_link_box">
+      <origin xyz="-0.009999999999983019 1.3571366253017914e-15 -0.15265406739979442" rpy="0 0 0" />
+      <geometry>
+        <box size="0.14414999185611668 0.10710000000310056 0.19563115862444452" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_ankle_pitch_link">
+    <inertial>
+      <origin xyz="0.016178384124912969 1.1604606164862374e-13 -0.028521916310517481" rpy="0 0 0" />
+      <mass value="9.9999999999999995e-07" />
+      <inertia ixx="9.7785737173835236e-10" ixy="0" ixz="4.5350612670580372e-10" iyy="3.9919545498301292e-09" iyz="0" izz="4.3960609381323873e-09" />
+    </inertial>
+  </link>
+  <link name="right_ankle_roll_link">
+    <inertial>
+      <origin xyz="0.016178384124912969 1.160460616491061e-13 -0.028521916310517481" rpy="0 0 0" />
+      <mass value="1.0263004623868446" />
+      <inertia ixx="0.0010035754727634558" ixy="-3.4967373340747111e-16" ixz="0.00046543354753343327" iyy="0.004096944800317929" iyz="2.5479403853362789e-16" izz="0.0045116793734860158" />
+    </inertial>
+    <visual name="right_ankle_roll_link_visual">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/right_ankle_roll_link.glb" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision name="right_ankle_roll_link_sole_heel_center">
+      <origin xyz="-0.060000000000000005 0 -0.040000000000000001" rpy="0 0 0" />
+      <geometry>
+        <box size="0.020000000000000004 0.050000000000000003 0.011999999999999997" />
+      </geometry>
+    </collision>
+    <collision name="right_ankle_roll_link_sole_main">
+      <origin xyz="0.032000000000000001 0 -0.040000000000000001" rpy="0 0 0" />
+      <geometry>
+        <box size="0.16400000000000001 0.089999999999999997 0.011999999999999997" />
+      </geometry>
+    </collision>
+    <collision name="right_ankle_roll_link_sole_heel_negative_y">
+      <origin xyz="-0.050000000000000003 -0.025000000000000001 -0.040000000000000001" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.02" length="0.011999999999999997" />
+      </geometry>
+    </collision>
+    <collision name="right_ankle_roll_link_sole_heel_positive_y">
+      <origin xyz="-0.050000000000000003 0.025000000000000001 -0.040000000000000001" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.02" length="0.011999999999999997" />
+      </geometry>
+    </collision>
+    <collision name="right_ankle_roll_link_sole_toe">
+      <origin xyz="0.105 0 -0.040000000000000001" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.044999999999999998" length="0.011999999999999997" />
+      </geometry>
+    </collision>
+    <collision name="right_ankle_roll_link_ankle_housing">
+      <origin xyz="0 0 0" rpy="0 1.5707963267948966 0" />
+      <geometry>
+        <cylinder radius="0.035000000000000003" length="0.080000000000000002" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_elbow_link">
+    <inertial>
+      <origin xyz="-0.0072175401293037523 4.7001713014736826e-07 -0.063373863693477903" rpy="0 0 0" />
+      <mass value="0.58084975001435646" />
+      <inertia ixx="0.001212432770522474" ixy="-2.7281051516877219e-09" ixz="-6.8159398179940635e-05" iyy="0.0010434459881715186" iyz="-9.8862147452877322e-09" izz="0.00049070222617907447" />
+    </inertial>
+    <visual name="right_elbow_link_visual">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/right_elbow_link.glb" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision name="right_elbow_link_segment">
+      <origin xyz="-0.0045000003069986076 0 -0.044894063045046152" rpy="-3.1415926535897909 0.099902288420159704 0" />
+      <geometry>
+        <cylinder radius="0.044999999999999998" length="0.090238060694045649" />
+      </geometry>
+    </collision>
+    <collision name="right_elbow_link_joint_envelope">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.044999999999999998" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_hip_pitch_link">
+    <inertial>
+      <origin xyz="-0.0067286119823335147 -0.083925530416494878 -0.020812801562652292" rpy="0 0 0" />
+      <mass value="1.9355686501496634" />
+      <inertia ixx="0.0043958020532581859" ixy="-0.00014855069962753451" ixz="-0.00010892161920968543" iyy="0.0043131918150204774" iyz="-0.00060821188262203513" izz="0.0044792002434400086" />
+    </inertial>
+    <visual name="right_hip_pitch_link_visual">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/right_hip_pitch_link.glb" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision name="right_hip_pitch_link_segment">
+      <origin xyz="-0.0098809136671480537 -0.047951559614460251 -0.014999999468265145" rpy="1.8686045877433044 0.057641974712355451 -0.18553515820390812" />
+      <geometry>
+        <cylinder radius="0.059999999999999998" length="0.10241063437758255" />
+      </geometry>
+    </collision>
+    <collision name="right_hip_pitch_link_joint_envelope">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.059999999999999998" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_hip_roll_link">
+    <inertial>
+      <origin xyz="0.034452326720705362 -1.7351947718497246e-15 -0.039699242348865585" rpy="0 0 0" />
+      <mass value="0.51163626538579599" />
+      <inertia ixx="0.00062688029826628755" ixy="2.556331292773295e-17" ixz="-0.00011288908682735333" iyy="0.0006191428943478803" iyz="3.5413981334736471e-17" izz="0.00028731801939373917" />
+    </inertial>
+    <visual name="right_hip_roll_link_visual">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/right_hip_roll_link.glb" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision name="right_hip_roll_link_segment">
+      <origin xyz="0.0098809137053124732 -3.2514435588382188e-14 -0.053880913627301609" rpy="3.1415926535891798 -0.18136908465312129 1.1066325076860732e-13" />
+      <geometry>
+        <cylinder radius="0.059999999999999998" length="0.10955884827734487" />
+      </geometry>
+    </collision>
+    <collision name="right_hip_roll_link_joint_envelope">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.059999999999999998" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_hip_yaw_link">
+    <inertial>
+      <origin xyz="0.012157701189270087 -1.799515225675681e-13 -0.058837247418005452" rpy="0 0 0" />
+      <mass value="3.1927950844645405" />
+      <inertia ixx="0.022917950509916171" ixy="-6.0450297831521256e-18" ixz="0.0040743533870012776" iyy="0.023873938415404687" iyz="7.0117387373710982e-18" izz="0.0058741220181522443" />
+    </inertial>
+    <visual name="right_hip_yaw_link_visual">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/right_hip_yaw_link.glb" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision name="right_hip_yaw_link_segment">
+      <origin xyz="0.015000327924088308 -9.0196294877387124e-14 -0.10868024526827504" rpy="3.1415926535889556 -0.1371560102759205 1.1454819004776664e-13" />
+      <geometry>
+        <cylinder radius="0.065000000000000002" length="0.21942110700115067" />
+      </geometry>
+    </collision>
+    <collision name="right_hip_yaw_link_joint_envelope">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.065000000000000002" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_knee_link">
+    <inertial>
+      <origin xyz="0.013044056789823849 9.7144702129636023e-15 -0.080083144309806287" rpy="0 0 0" />
+      <mass value="3.5336985376131556" />
+      <inertia ixx="0.034714305606852798" ixy="-4.7415421282639204e-16" ixz="0.0034759063243895295" iyy="0.037035951857665644" iyz="5.0477863879083043e-15" izz="0.0047302999394834844" />
+    </inertial>
+    <visual name="right_knee_link_visual">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/right_knee_link.glb" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision name="right_knee_link_segment">
+      <origin xyz="0.012499673263406908 6.1376681514957453e-14 -0.14600046795709476" rpy="-3.1415926535893712 -0.085405665098071362 -3.5990971429442127e-14" />
+      <geometry>
+        <cylinder radius="0.059999999999999998" length="0.29306912819594344" />
+      </geometry>
+    </collision>
+    <collision name="right_knee_link_joint_envelope">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.059999999999999998" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_lower_arm_link">
+    <inertial>
+      <origin xyz="-1.8497248774765397e-09 -0.00236211464758283 -0.064656028696145992" rpy="0 0 0" />
+      <mass value="0.19059262416017736" />
+      <inertia ixx="0.0003111879848699943" ixy="1.5843396605343738e-11" ixz="-2.5285483371565677e-11" iyy="0.00017688640496303461" iyz="-1.3585523346649508e-05" izz="0.00021045066543157022" />
+    </inertial>
+    <visual name="right_lower_arm_link_visual">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/right_lower_arm_link.glb" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision name="right_lower_arm_link_segment">
+      <origin xyz="-1.1874945471390675e-14 0.0027639596331926128 -0.046556053245424514" rpy="-3.082293829968934 2.5417184440633598e-13 1.5089782506472866e-14" />
+      <geometry>
+        <cylinder radius="0.040000000000000001" length="0.093276054089883542" />
+      </geometry>
+    </collision>
+    <collision name="right_lower_arm_link_joint_envelope">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.040000000000000001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_shoulder_pitch_link">
+    <inertial>
+      <origin xyz="-0.00046029292577580113 -0.076454135684222116 -0.01489690385212368" rpy="0 0 0" />
+      <mass value="0.4489566190312233" />
+      <inertia ixx="0.001067297154875383" ixy="1.7489171559806354e-05" ixz="5.3797057086800822e-06" iyy="0.00089213635514743715" iyz="-0.00016505581645646881" izz="0.0012491201518785074" />
+    </inertial>
+    <visual name="right_shoulder_pitch_link_visual">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/right_shoulder_pitch_link.glb" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision name="right_shoulder_pitch_link_segment">
+      <origin xyz="-9.3654521915453874e-10 -0.053630913667238066 -0.012499999944061998" rpy="1.7997828046294242 3.8604184880461008e-09 -1.6563021726264999e-08" />
+      <geometry>
+        <cylinder radius="0.055" length="0.11013673137304" />
+      </geometry>
+    </collision>
+    <collision name="right_shoulder_pitch_link_joint_envelope">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.055" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_shoulder_roll_link">
+    <inertial>
+      <origin xyz="7.2784240520435105e-06 -0.0058231173856334922 -0.035755268578724887" rpy="0 0 0" />
+      <mass value="2.1214233236918343" />
+      <inertia ixx="0.0066043561612653175" ixy="-6.7873748688211267e-08" ixz="-5.7230032303659258e-07" iyy="0.0062111958548811581" iyz="-0.00062018449012630659" izz="0.0024975447593751643" />
+    </inertial>
+    <visual name="right_shoulder_roll_link_visual">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/right_shoulder_roll_link.glb" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision name="right_shoulder_roll_link_segment">
+      <origin xyz="9.3654272603771462e-10 -0.0069999999999897965 -0.046386540710133518" rpy="2.9918169145239415 -1.9740426684084862e-08 2.9789457172909085e-09" />
+      <geometry>
+        <cylinder radius="0.055" length="0.093823475933323477" />
+      </geometry>
+    </collision>
+    <collision name="right_shoulder_roll_link_joint_envelope">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.055" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_upper_arm_link">
+    <inertial>
+      <origin xyz="0.0041696244760407262 -0.0006026728796300466 -0.094539844840652296" rpy="0 0 0" />
+      <mass value="1.0369576670857419" />
+      <inertia ixx="0.0013644555603561927" ixy="-2.1389683718432051e-06" ixz="4.7601402390878424e-05" iyy="0.001431265468198849" iyz="3.0734188482373366e-05" izz="0.00082460426930548952" />
+    </inertial>
+    <visual name="right_upper_arm_link_visual">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/right_upper_arm_link.glb" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision name="right_upper_arm_link_segment">
+      <origin xyz="0.0024999999999999775 -1.3500311979441904e-15 -0.052363459619556657" rpy="3.1415926535897674 -0.047706990705139375 1.2309124055060636e-15" />
+      <geometry>
+        <cylinder radius="0.050000000000000003" length="0.10484620934166271" />
+      </geometry>
+    </collision>
+    <collision name="right_upper_arm_link_joint_envelope">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.050000000000000003" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_wrist_link">
+    <inertial>
+      <origin xyz="3.6713968273785311e-06 -0.0036479398885982612 -0.03181142059956172" rpy="0 0 0" />
+      <mass value="0.80958882100622653" />
+      <inertia ixx="0.0012081087222606927" ixy="5.6761051789648544e-09" ixz="9.1166511598760614e-08" iyy="0.001194471747630596" iyz="-4.5144692829430206e-05" izz="0.00043960666276356163" />
+    </inertial>
+    <visual name="right_wrist_link_visual">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/right_wrist_link.glb" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision name="right_wrist_link_segment">
+      <origin xyz="-1.6253435984658893e-08 -0.0027639111626542247 -0.032499999999995352" rpy="3.0567533702971956 4.9651473768231937e-07 -4.2225311566240181e-08" />
+      <geometry>
+        <cylinder radius="0.040000000000000001" length="0.065234628991510529" />
+      </geometry>
+    </collision>
+    <collision name="right_wrist_link_joint_envelope">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.040000000000000001" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_wrist_roll_link">
+    <inertial>
+      <origin xyz="0.00060217488584886076 0.0012794646761914543 -0.013113225242450392" rpy="0 0 0" />
+      <mass value="0.14163119501044008" />
+      <inertia ixx="9.2530620364362701e-05" ixy="1.0917664806609436e-07" ixz="-1.1187861724664335e-06" iyy="0.00022761697315831059" iyz="5.4498237328441395e-06" izz="0.00018492814858636576" />
+    </inertial>
+    <visual name="right_wrist_roll_link_visual">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/right_wrist_roll_link.glb" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision name="right_wrist_roll_link_sphere">
+      <origin xyz="3.2506870559808991e-08 -0.00019095295923638388 -0.0070280240007716509" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.044999999999999998" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="torso_link">
+    <inertial>
+      <origin xyz="-0.0018901787523689097 0 0.13684047773239016" rpy="0 0 0" />
+      <mass value="11.053965802291374" />
+      <inertia ixx="0.16350184303796975" ixy="0" ixz="-0.0015159659578618387" iyy="0.12648374004116003" iyz="0" izz="0.063734968235968373" />
+    </inertial>
+    <visual name="torso_link_visual">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/torso_link.glb" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision name="torso_link_box">
+      <origin xyz="-1.1187473525353653e-10 -8.5804299692332894e-13 0.11949278376883757" rpy="0 0 0" />
+      <geometry>
+        <box size="0.13386288552785738 0.2056500069858464 0.35817270402658558" />
+      </geometry>
+    </collision>
+  </link>
+  <link name="head_link">
+    <inertial>
+      <origin xyz="0 0 0.060" rpy="0 0 0" />
+      <mass value="0.680" />
+      <inertia ixx="0.0009792" ixy="0" ixz="0" iyy="0.0009792" iyz="0" izz="0.0009792" />
+    </inertial>
+    <collision name="head_collision_proxy">
+      <origin xyz="0 0 0.060" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.060" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="head_joint" type="fixed">
+    <parent link="torso_link" />
+    <child link="head_link" />
+    <origin xyz="0 0 0.333" rpy="0 0 0" />
+  </joint>
+  <link name="waist_yaw_link">
+    <inertial>
+      <origin xyz="0.013666269001539428 0 -0.041125542346871651" rpy="0 0 0" />
+      <mass value="0.44952911964166126" />
+      <inertia ixx="0.00054277290126875848" ixy="0" ixz="-8.381399056407241e-05" iyy="0.00052262718242163109" iyz="0" izz="0.00024697595498223774" />
+    </inertial>
+    <visual name="waist_yaw_link_visual">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/waist_yaw_link.glb" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision name="waist_yaw_link_cylinder">
+      <origin xyz="-0.0002500001118686406 -8.5765219841866083e-13 -0.030249999888125999" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.033750000000015871" length="0.094600000000000101" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="waist_yaw_joint" type="revolute">
+    <parent link="pelvis_link" />
+    <child link="waist_yaw_link" />
+    <origin xyz="-0.0099999998881160068 0 0.020999999888126016" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.5707963267948966" upper="1.5707963267948966" effort="60" velocity="20" />
+  </joint>
+  <joint name="waist_roll_joint" type="revolute">
+    <parent link="waist_yaw_link" />
+    <child link="torso_link" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-0.43633231299858238" upper="0.43633231299858238" effort="60" velocity="20" />
+  </joint>
+  <joint name="left_hip_pitch_joint" type="revolute">
+    <parent link="pelvis_link" />
+    <child link="left_hip_pitch_link" />
+    <origin xyz="-0.0099999999999894115 0.033596880771079501 -0.180000001143162" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-3.1415926535897931" upper="1.5707963267948966" effort="120" velocity="15" />
+  </joint>
+  <joint name="left_hip_roll_joint" type="revolute">
+    <parent link="left_hip_pitch_link" />
+    <child link="left_hip_roll_link" />
+    <origin xyz="-0.019761827334296107 0.095903119228920503 -0.029999998936530298" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-0.54105206811824214" upper="2.1118483949131388" effort="60" velocity="20" />
+  </joint>
+  <joint name="left_hip_yaw_joint" type="revolute">
+    <parent link="left_hip_roll_link" />
+    <child link="left_hip_yaw_link" />
+    <origin xyz="0.019761827410624946 0 -0.10776182725460323" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.5707963267948966" upper="1.5707963267948966" effort="60" velocity="20" />
+  </joint>
+  <joint name="left_knee_joint" type="revolute">
+    <parent link="left_hip_yaw_link" />
+    <child link="left_knee_link" />
+    <origin xyz="0.030000655848176617 0 -0.21736049053654999" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="0" upper="2.530727415391778" effort="120" velocity="15" />
+  </joint>
+  <joint name="left_ankle_pitch_joint" type="revolute">
+    <parent link="left_knee_link" />
+    <child link="left_ankle_pitch_link" />
+    <origin xyz="0.02499934652681382 0 -0.29200093591418963" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.69813170079773179" upper="0.69813170079773179" effort="17" velocity="44" />
+  </joint>
+  <joint name="left_ankle_roll_joint" type="revolute">
+    <parent link="left_ankle_pitch_link" />
+    <child link="left_ankle_roll_link" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-0.26179938779914941" upper="0.26179938779914941" effort="17" velocity="44" />
+  </joint>
+  <joint name="right_hip_pitch_joint" type="revolute">
+    <parent link="pelvis_link" />
+    <child link="right_hip_pitch_link" />
+    <origin xyz="-0.0099999999999894115 -0.033596880771079501 -0.180000001143162" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-3.1415926535897931" upper="1.5707963267948966" effort="120" velocity="15" />
+  </joint>
+  <joint name="right_hip_roll_joint" type="revolute">
+    <parent link="right_hip_pitch_link" />
+    <child link="right_hip_roll_link" />
+    <origin xyz="-0.019761827334296107 -0.095903119228920503 -0.029999998936530298" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-2.1118483949131388" upper="0.54105206811824214" effort="60" velocity="20" />
+  </joint>
+  <joint name="right_hip_yaw_joint" type="revolute">
+    <parent link="right_hip_roll_link" />
+    <child link="right_hip_yaw_link" />
+    <origin xyz="0.019761827410624946 0 -0.10776182725460323" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.5707963267948966" upper="1.5707963267948966" effort="60" velocity="20" />
+  </joint>
+  <joint name="right_knee_joint" type="revolute">
+    <parent link="right_hip_yaw_link" />
+    <child link="right_knee_link" />
+    <origin xyz="0.030000655848176617 0 -0.21736049053654999" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="0" upper="2.530727415391778" effort="120" velocity="15" />
+  </joint>
+  <joint name="right_ankle_pitch_joint" type="revolute">
+    <parent link="right_knee_link" />
+    <child link="right_ankle_pitch_link" />
+    <origin xyz="0.02499934652681382 0 -0.29200093591418963" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-0.69813170079773179" upper="0.69813170079773179" effort="17" velocity="44" />
+  </joint>
+  <joint name="right_ankle_roll_joint" type="revolute">
+    <parent link="right_ankle_pitch_link" />
+    <child link="right_ankle_roll_link" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-0.26179938779914941" upper="0.26179938779914941" effort="17" velocity="44" />
+  </joint>
+  <joint name="left_shoulder_pitch_joint" type="revolute">
+    <parent link="torso_link" />
+    <child link="left_shoulder_pitch_link" />
+    <origin xyz="-1.1176899857023859e-10 0.084988172760004407 0.22799999999999998" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-3.9269908169872414" upper="0.78539816339744828" effort="60" velocity="20" />
+  </joint>
+  <joint name="left_shoulder_roll_joint" type="revolute">
+    <parent link="left_shoulder_pitch_link" />
+    <child link="left_shoulder_roll_link" />
+    <origin xyz="-1.8730904396968562e-09 0.10726182733447613 -0.024999999888123986" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-0.26179938779914941" upper="3.1415926535897931" effort="60" velocity="20" />
+  </joint>
+  <joint name="left_shoulder_yaw_joint" type="revolute">
+    <parent link="left_shoulder_roll_link" />
+    <child link="left_upper_arm_link" />
+    <origin xyz="1.8730854523668627e-09 0.013999999999979584 -0.092773081420267051" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.5707963267948966" upper="1.5707963267948966" effort="36" velocity="50" />
+  </joint>
+  <joint name="left_elbow_pitch_joint" type="revolute">
+    <parent link="left_upper_arm_link" />
+    <child link="left_elbow_link" />
+    <origin xyz="0.004999999999999955 0 -0.10472691923911331" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-2.2689280275926285" upper="0.26179938779914941" effort="36" velocity="50" />
+  </joint>
+  <joint name="left_wrist_yaw_joint" type="revolute">
+    <parent link="left_elbow_link" />
+    <child link="left_lower_arm_link" />
+    <origin xyz="-0.0090000006139972152 0 -0.089788126090092304" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-2.0385445663293771" upper="2.0385445663293771" effort="14" velocity="33" />
+  </joint>
+  <joint name="left_wrist_pitch_joint" type="revolute">
+    <parent link="left_lower_arm_link" />
+    <child link="left_wrist_link" />
+    <origin xyz="0 -0.0055279192663852117 -0.093112106490849042" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-1.5707963267948966" upper="1.5707963267948966" effort="14" velocity="33" />
+  </joint>
+  <joint name="left_wrist_roll_joint" type="revolute">
+    <parent link="left_wrist_link" />
+    <child link="left_wrist_roll_link" />
+    <origin xyz="-3.2506871970247597e-08 0.0055278223253084346 -0.064999999999990704" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.5707963267948966" upper="1.5707963267948966" effort="14" velocity="33" />
+  </joint>
+  <joint name="right_shoulder_pitch_joint" type="revolute">
+    <parent link="torso_link" />
+    <child link="right_shoulder_pitch_link" />
+    <origin xyz="-1.1176899857023859e-10 -0.084988172760004407 0.22799999999999998" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-3.9269908169872414" upper="0.78539816339744828" effort="60" velocity="20" />
+  </joint>
+  <joint name="right_shoulder_roll_joint" type="revolute">
+    <parent link="right_shoulder_pitch_link" />
+    <child link="right_shoulder_roll_link" />
+    <origin xyz="-1.8730904396968562e-09 -0.10726182733447613 -0.024999999888123986" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-3.1415926535897931" upper="0.26179938779914941" effort="60" velocity="20" />
+  </joint>
+  <joint name="right_shoulder_yaw_joint" type="revolute">
+    <parent link="right_shoulder_roll_link" />
+    <child link="right_upper_arm_link" />
+    <origin xyz="1.8730854523668627e-09 -0.013999999999979584 -0.092773081420267051" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-1.5707963267948966" upper="1.5707963267948966" effort="36" velocity="50" />
+  </joint>
+  <joint name="right_elbow_pitch_joint" type="revolute">
+    <parent link="right_upper_arm_link" />
+    <child link="right_elbow_link" />
+    <origin xyz="0.004999999999999955 0 -0.10472691923911331" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-2.2689280275926285" upper="0.26179938779914941" effort="36" velocity="50" />
+  </joint>
+  <joint name="right_wrist_yaw_joint" type="revolute">
+    <parent link="right_elbow_link" />
+    <child link="right_lower_arm_link" />
+    <origin xyz="-0.0090000006139972152 0 -0.089788126090092304" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit lower="-2.0385445663293771" upper="2.0385445663293771" effort="14" velocity="33" />
+  </joint>
+  <joint name="right_wrist_pitch_joint" type="revolute">
+    <parent link="right_lower_arm_link" />
+    <child link="right_wrist_link" />
+    <origin xyz="0 0.0055279192663852117 -0.093112106490849042" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit lower="-1.5707963267948966" upper="1.5707963267948966" effort="14" velocity="33" />
+  </joint>
+  <joint name="right_wrist_roll_joint" type="revolute">
+    <parent link="right_wrist_link" />
+    <child link="right_wrist_roll_link" />
+    <origin xyz="-3.2506871970247597e-08 -0.0055278223253084346 -0.064999999999990704" rpy="0 0 0" />
+    <axis xyz="1 0 0" />
+    <limit lower="-1.5707963267948966" upper="1.5707963267948966" effort="14" velocity="33" />
+  </joint>
+  <link name="imu_link" />
+  <joint name="imu_joint" type="fixed">
+    <parent link="pelvis_link" />
+    <child link="imu_link" />
+    <origin xyz="-0.0099999999999894115 0 -0.230000001143162" rpy="0 0 -1.5707963267948966" />
+  </joint>
+  <link name="imu_sensor_link" />
+  <joint name="imu_sensor_joint" type="fixed">
+    <parent link="imu_link" />
+    <child link="imu_sensor_link" />
+    <origin xyz="0 0 0" rpy="3.141592653589793 0 0" />
+  </joint>
+  <link name="astra_mount_frame">
+    <visual name="astra_mount_frame_visual">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="../meshes/astra_mount_frame.glb" scale="0.001 0.001 0.001" />
+      </geometry>
+    </visual>
+    <collision name="astra_stereo_s_u3_enclosure">
+      <origin xyz="-0.00050052191185222499 -3.7523495426408091e-13 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.01360104383192445 0.065300000001550465 0.022700000010130238" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="astra_mount_joint" type="fixed">
+    <parent link="pelvis_link" />
+    <child link="astra_mount_frame" />
+    <origin xyz="0.053720633367909998 0 -0.1368292600604" rpy="0 1.1754791852348003 0" />
+  </joint>
+  <link name="camera_link" />
+  <joint name="astra_mount_to_camera_joint" type="fixed">
+    <parent link="astra_mount_frame" />
+    <child link="camera_link" />
+    <origin xyz="0.0043 0.02 0" rpy="0 0 0" />
+  </joint>
+  <link name="camera_depth_frame" />
+  <joint name="camera_depth_joint" type="fixed">
+    <parent link="camera_link" />
+    <child link="camera_depth_frame" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="camera_depth_optical_frame" />
+  <joint name="camera_depth_optical_joint" type="fixed">
+    <parent link="camera_depth_frame" />
+    <child link="camera_depth_optical_frame" />
+    <origin xyz="0 0 0" rpy="-1.5707963267948966 0 -1.5707963267948966" />
+  </joint>
+  <link name="camera_left_ir_frame" />
+  <joint name="camera_left_ir_joint" type="fixed">
+    <parent link="camera_depth_frame" />
+    <child link="camera_left_ir_frame" />
+    <origin xyz="0 0 0" rpy="0 0 0" />
+  </joint>
+  <link name="camera_left_ir_optical_frame" />
+  <joint name="camera_left_ir_optical_joint" type="fixed">
+    <parent link="camera_left_ir_frame" />
+    <child link="camera_left_ir_optical_frame" />
+    <origin xyz="0 0 0" rpy="-1.5707963267948966 0 -1.5707963267948966" />
+  </joint>
+  <link name="camera_right_ir_frame" />
+  <joint name="camera_right_ir_joint" type="fixed">
+    <parent link="camera_depth_frame" />
+    <child link="camera_right_ir_frame" />
+    <origin xyz="0 -0.040000000000000001 0" rpy="0 0 0" />
+  </joint>
+  <link name="camera_right_ir_optical_frame" />
+  <joint name="camera_right_ir_optical_joint" type="fixed">
+    <parent link="camera_right_ir_frame" />
+    <child link="camera_right_ir_optical_frame" />
+    <origin xyz="0 0 0" rpy="-1.5707963267948966 0 -1.5707963267948966" />
+  </joint>
+  <link name="camera_color_frame" />
+  <joint name="camera_color_joint" type="fixed">
+    <parent link="camera_depth_frame" />
+    <child link="camera_color_frame" />
+    <origin xyz="0.002 -0.01 0" rpy="0 0 0" />
+  </joint>
+  <link name="camera_color_optical_frame" />
+  <joint name="camera_color_optical_joint" type="fixed">
+    <parent link="camera_color_frame" />
+    <child link="camera_color_optical_frame" />
+    <origin xyz="0 0 0" rpy="-1.5707963267948966 0 -1.5707963267948966" />
+  </joint>
+  <link name="left_end_effector_sphere_link">
+    <inertial>
+      <origin xyz="0 0 -0.025000000000000001" rpy="0 0 0" />
+      <mass value="0.46999999999999997" />
+      <inertia ixx="0.00011750000000000002" ixy="0" ixz="0" iyy="0.00011750000000000002" iyz="0" izz="0.00011750000000000002" />
+    </inertial>
+    <collision name="left_end_effector_sphere_link_collision">
+      <origin xyz="0 0 -0.025000000000000001" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.025000000000000001" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="left_end_effector_sphere_joint" type="fixed">
+    <parent link="left_wrist_roll_link" />
+    <child link="left_end_effector_sphere_link" />
+    <origin xyz="0 0 -0.037497803653348316" rpy="0 0 0" />
+  </joint>
+  <link name="right_end_effector_sphere_link">
+    <inertial>
+      <origin xyz="0 0 -0.025000000000000001" rpy="0 0 0" />
+      <mass value="0.46999999999999997" />
+      <inertia ixx="0.00011750000000000002" ixy="0" ixz="0" iyy="0.00011750000000000002" iyz="0" izz="0.00011750000000000002" />
+    </inertial>
+    <collision name="right_end_effector_sphere_link_collision">
+      <origin xyz="0 0 -0.025000000000000001" rpy="0 0 0" />
+      <geometry>
+        <sphere radius="0.025000000000000001" />
+      </geometry>
+    </collision>
+  </link>
+  <joint name="right_end_effector_sphere_joint" type="fixed">
+    <parent link="right_wrist_roll_link" />
+    <child link="right_end_effector_sphere_link" />
+    <origin xyz="0 0 -0.037497803653348316" rpy="0 0 0" />
+  </joint>
+  <bello:dual_crank name="left_ankle" pitch="left_ankle_pitch_joint" roll="left_ankle_roll_joint" source="Bello_Mini_260904_Non PCB.STEP" sha256="67cda4f6f21abaaec855ab9f4b5f93688a2c90eb7a3f7977fcb798c12630b291" placement="Observed left assembly" encoder_zero="CAD assembly neutral. Physical encoder zero requires calibration." inertia_source="STEP volumes and component inertias. Assumed 6 mm steel stems extend 10 mm into each housing.">
+    <bello:rod coordinate="left_ankle_motor_1" shaft_origin="9.559996e-05 -0.021 0.182000125197" shaft_axis="0 -1 0" crank_pin="-0.034904400035 -0.0435 0.181999579788" output_pin="-0.034999999995 -0.0435 0" length="0.181999604896" branch="minus" direction="1" neutral="0" lower="-2" upper="2" velocity="44" effort="17">
+      <bello:crank_inertia mass="0.042499315550006" com="-0.01174098828824 -0.010622313569652 -1.8238730283957e-07" tensor="3.836573527468e-06 1.508306187794e-05 1.3778103194969e-05 -1.8201441187581e-06 -1.543424039219e-10 -2.8089006748928e-11" />
+      <bello:rod_inertia mass="0.076357671065513" com="-4.7799980000009e-05 -5.9733206736423e-11 -0.090999789894" tensor="0.00034759747622491 0.00034823789830597 1.3138249211281e-06 3.0239698529279e-19 -1.8190438849544e-07 9.2277184254843e-20" />
+      <bello:output_housing_inertia mass="0.022420179390733" com="-0.034994285025161 -0.04350000010185 0.01088441399385" tensor="3.380314294131e-06 3.7004783288693e-06 5.8595150213295e-07 1.4473563730229e-14 -1.4685666028258e-09 -4.581094306554e-14" />
+      <bello:base_inertia mass="0.064919494940739" com="0.0053194017671018 -0.035724315026319 -0.11376008971386" tensor="1.1026493140652e-05 2.8466528491106e-05 2.437876539992e-05 -5.875936380275e-06 -3.71837314578e-06 -1.8975957576668e-06" />
+    </bello:rod>
+    <bello:rod coordinate="left_ankle_motor_2" shaft_origin="-0 0.021 0.095" shaft_axis="0 1 0" crank_pin="-0.034999999995 0.0435 0.095" output_pin="-0.034999999995 0.0435 0" length="0.095" branch="plus" direction="1" neutral="0" lower="-2" upper="2" velocity="44" effort="17">
+      <bello:crank_inertia mass="0.042499315550006" com="-0.011740988289443 0.010622315199903 5.7438709720345e-10" tensor="3.8365751709328e-06 1.5083061877493e-05 1.3778104842802e-05 1.820145737506e-06 5.7837152367826e-13 -3.0503761947351e-13" />
+      <bello:rod_inertia mass="0.057047802435153" com="-9.0755662136167e-18 -7.9952040891371e-11 -0.0475" tensor="6.9982905112619e-05 7.0623231638497e-05 1.2268349571095e-06 3.0234800423379e-19 -5.3652725088012e-12 1.3838413705513e-21" />
+      <bello:output_housing_inertia mass="0.022420179390733" com="-0.035000002343522 0.04349999989815 0.010884415494483" tensor="3.3803150659301e-06 3.7004783288693e-06 5.8595073033385e-07 1.4497625106126e-14 -7.55274505221e-13 -4.5803333394292e-14" />
+      <bello:base_inertia mass="0.064919494940739" com="0.0052257763027461 0.03572431602277 -0.20075990729495" tensor="1.1026379589514e-05 2.8462509135509e-05 2.4374861608545e-05 5.8749406308828e-06 -3.7157138005403e-06 1.8975042376556e-06" />
+    </bello:rod>
+  </bello:dual_crank>
+  <bello:dual_crank name="right_ankle" pitch="right_ankle_pitch_joint" roll="right_ankle_roll_joint" source="Bello_Mini_260904_Non PCB.STEP" sha256="67cda4f6f21abaaec855ab9f4b5f93688a2c90eb7a3f7977fcb798c12630b291" placement="Left geometry translated by -259 mm CAD X. Direct observations agree for the right motors and foot attachment. STEP omits the right cranks and ball eyes." encoder_zero="CAD assembly neutral. Physical encoder zero requires calibration." inertia_source="STEP volumes and component inertias. Assumed 6 mm steel stems extend 10 mm into each housing.">
+    <bello:rod coordinate="right_ankle_motor_1" shaft_origin="9.559996e-05 -0.021 0.182000125197" shaft_axis="0 -1 0" crank_pin="-0.034904400035 -0.0435 0.181999579788" output_pin="-0.034999999995 -0.0435 0" length="0.181999604896" branch="minus" direction="1" neutral="0" lower="-2" upper="2" velocity="44" effort="17">
+      <bello:crank_inertia mass="0.042499315550006" com="-0.01174098828824 -0.010622313569652 -1.8238730283957e-07" tensor="3.836573527468e-06 1.508306187794e-05 1.3778103194969e-05 -1.8201441187581e-06 -1.543424039219e-10 -2.8089006748928e-11" />
+      <bello:rod_inertia mass="0.076357671065513" com="-4.7799980000009e-05 -5.9733206736423e-11 -0.090999789894" tensor="0.00034759747622491 0.00034823789830597 1.3138249211281e-06 3.0239698529279e-19 -1.8190438849544e-07 9.2277184254843e-20" />
+      <bello:output_housing_inertia mass="0.022420179390733" com="-0.034994285025161 -0.04350000010185 0.01088441399385" tensor="3.380314294131e-06 3.7004783288693e-06 5.8595150213295e-07 1.4473563730229e-14 -1.4685666028258e-09 -4.581094306554e-14" />
+      <bello:base_inertia mass="0.064919494940739" com="0.0053194017671018 -0.035724315026319 -0.11376008971386" tensor="1.1026493140652e-05 2.8466528491106e-05 2.437876539992e-05 -5.875936380275e-06 -3.71837314578e-06 -1.8975957576668e-06" />
+    </bello:rod>
+    <bello:rod coordinate="right_ankle_motor_2" shaft_origin="-0 0.021 0.095" shaft_axis="0 1 0" crank_pin="-0.034999999995 0.0435 0.095" output_pin="-0.034999999995 0.0435 0" length="0.095" branch="plus" direction="1" neutral="0" lower="-2" upper="2" velocity="44" effort="17">
+      <bello:crank_inertia mass="0.042499315550006" com="-0.011740988289443 0.010622315199903 5.7438709720345e-10" tensor="3.8365751709328e-06 1.5083061877493e-05 1.3778104842802e-05 1.820145737506e-06 5.7837152367826e-13 -3.0503761947351e-13" />
+      <bello:rod_inertia mass="0.057047802435153" com="-9.0755662136167e-18 -7.9952040891371e-11 -0.0475" tensor="6.9982905112619e-05 7.0623231638497e-05 1.2268349571095e-06 3.0234800423379e-19 -5.3652725088012e-12 1.3838413705513e-21" />
+      <bello:output_housing_inertia mass="0.022420179390733" com="-0.035000002343522 0.04349999989815 0.010884415494483" tensor="3.3803150659301e-06 3.7004783288693e-06 5.8595073033385e-07 1.4497625106126e-14 -7.55274505221e-13 -4.5803333394292e-14" />
+      <bello:base_inertia mass="0.064919494940739" com="0.0052257763027461 0.03572431602277 -0.20075990729495" tensor="1.1026379589514e-05 2.8462509135509e-05 2.4374861608545e-05 5.8749406308828e-06 -3.7157138005403e-06 1.8975042376556e-06" />
+    </bello:rod>
+  </bello:dual_crank>
+</robot>
